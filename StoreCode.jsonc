@@ -1,0 +1,66 @@
+{
+  "name": "StoreCode",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string"
+    },
+    "book_id": {
+      "type": "string"
+    },
+    "book_title": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "unused",
+        "used",
+        "revoked"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "red"
+      ],
+      "default": "unused"
+    },
+    "order_id": {
+      "type": "string"
+    },
+    "used_by": {
+      "type": "string"
+    },
+    "used_at": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "code"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

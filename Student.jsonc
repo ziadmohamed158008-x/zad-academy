@@ -1,0 +1,169 @@
+{
+  "name": "Student",
+  "type": "object",
+  "properties": {
+    "full_name": {
+      "type": "string"
+    },
+    "photo_url": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string"
+    },
+    "password_hash": {
+      "type": "string"
+    },
+    "grade": {
+      "type": "string"
+    },
+    "track": {
+      "type": "string",
+      "enum": [
+        "general",
+        "baccalaureate"
+      ],
+      "default": "general"
+    },
+    "bac_track": {
+      "type": "string"
+    },
+    "group": {
+      "type": "string"
+    },
+    "group_id": {
+      "type": "string"
+    },
+    "center_id": {
+      "type": "string"
+    },
+    "study_mode": {
+      "type": "string",
+      "enum": [
+        "online",
+        "center"
+      ]
+    },
+    "gender": {
+      "type": "string",
+      "enum": [
+        "male",
+        "female"
+      ],
+      "enumColors": [
+        "blue",
+        "pink"
+      ],
+      "default": "male"
+    },
+    "guardian_phone": {
+      "type": "string"
+    },
+    "parent_name": {
+      "type": "string"
+    },
+    "contact_phone": {
+      "type": "string"
+    },
+    "contact_email": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "disabled",
+        "suspended",
+        "archived"
+      ],
+      "enumColors": [
+        "green",
+        "gray",
+        "red",
+        "yellow"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    },
+    "enrollment_date": {
+      "type": "string"
+    },
+    "last_login": {
+      "type": "string"
+    },
+    "points": {
+      "type": "number"
+    },
+    "xp": {
+      "type": "number"
+    },
+    "coins": {
+      "type": "number"
+    },
+    "title": {
+      "type": "string"
+    },
+    "avatar_json": {
+      "type": "string"
+    },
+    "avatar_look_id": {
+      "type": "string"
+    },
+    "avatar_look_url": {
+      "type": "string"
+    },
+    "avatar_look_name": {
+      "type": "string"
+    },
+    "streak_days": {
+      "type": "number"
+    },
+    "last_activity_date": {
+      "type": "string"
+    },
+    "time_spent_seconds": {
+      "type": "number"
+    },
+    "time_today_seconds": {
+      "type": "number"
+    },
+    "time_today_date": {
+      "type": "string"
+    },
+    "reminder_enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "reminder_time": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "full_name",
+    "code",
+    "grade"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

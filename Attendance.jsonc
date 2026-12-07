@@ -1,0 +1,85 @@
+{
+  "name": "Attendance",
+  "type": "object",
+  "properties": {
+    "student_id": {
+      "type": "string"
+    },
+    "student_name": {
+      "type": "string"
+    },
+    "group": {
+      "type": "string"
+    },
+    "session_date": {
+      "type": "string"
+    },
+    "session_label": {
+      "type": "string"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "session_title": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "present",
+        "late",
+        "absent"
+      ]
+    },
+    "amount_piastres": {
+      "type": "number"
+    },
+    "payment_method": {
+      "type": "string",
+      "enum": [
+        "wallet",
+        "cash",
+        "none"
+      ]
+    },
+    "note": {
+      "type": "string"
+    },
+    "recorded_by": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "qr",
+        "manual"
+      ]
+    }
+  },
+  "required": [
+    "student_id",
+    "session_date"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "name": "CenterGroup",
+  "type": "object",
+  "properties": {
+    "center_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "grade": {
+      "type": "string"
+    },
+    "schedule": {
+      "type": "string"
+    },
+    "teacher": {
+      "type": "string"
+    },
+    "capacity": {
+      "type": "number"
+    },
+    "whatsapp_link": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ]
+    }
+  },
+  "required": [
+    "center_id",
+    "name"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

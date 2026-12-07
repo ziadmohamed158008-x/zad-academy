@@ -1,0 +1,62 @@
+{
+  "name": "StudentDevice",
+  "type": "object",
+  "properties": {
+    "student_id": {
+      "type": "string"
+    },
+    "student_code": {
+      "type": "string"
+    },
+    "device_id": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "user_agent": {
+      "type": "string"
+    },
+    "last_seen": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "pending"
+      ],
+      "enumColors": [
+        "green",
+        "yellow"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "student_id",
+    "device_id"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

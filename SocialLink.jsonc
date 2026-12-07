@@ -1,0 +1,80 @@
+{
+  "name": "SocialLink",
+  "type": "object",
+  "properties": {
+    "platform": {
+      "type": "string",
+      "enum": [
+        "facebook",
+        "instagram",
+        "tiktok",
+        "youtube",
+        "x",
+        "whatsapp",
+        "telegram",
+        "linkedin",
+        "snapchat",
+        "website"
+      ],
+      "enumColors": [
+        "blue",
+        "pink",
+        "gray",
+        "red",
+        "gray",
+        "green",
+        "blue",
+        "blue",
+        "yellow",
+        "purple"
+      ],
+      "default": "facebook"
+    },
+    "label": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string"
+    },
+    "order": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "hidden"
+      ],
+      "enumColors": [
+        "green",
+        "gray"
+      ],
+      "default": "active"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "platform",
+    "url"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

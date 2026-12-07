@@ -1,0 +1,75 @@
+{
+  "name": "PlatformConfig",
+  "type": "object",
+  "properties": {
+    "key": {
+      "type": "string"
+    },
+    "maintenance_mode": {
+      "type": "boolean",
+      "default": false
+    },
+    "maintenance_message": {
+      "type": "string"
+    },
+    "maintenance_until": {
+      "type": "string"
+    },
+    "registration_enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "student_login_enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "staff_only": {
+      "type": "boolean",
+      "default": false
+    },
+    "rate_limit_enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "rate_limit_seconds": {
+      "type": "number"
+    },
+    "rate_limit_title": {
+      "type": "string"
+    },
+    "rate_limit_message": {
+      "type": "string"
+    },
+    "announcement_bar": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "key"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

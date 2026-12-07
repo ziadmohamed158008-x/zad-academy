@@ -1,0 +1,67 @@
+{
+  "name": "SupportMessage",
+  "type": "object",
+  "properties": {
+    "thread_id": {
+      "type": "string"
+    },
+    "sender": {
+      "type": "string",
+      "enum": [
+        "user",
+        "agent"
+      ],
+      "enumColors": [
+        "blue",
+        "green"
+      ],
+      "default": "user"
+    },
+    "sender_id": {
+      "type": "string"
+    },
+    "sender_name": {
+      "type": "string"
+    },
+    "body": {
+      "type": "string"
+    },
+    "attachment_url": {
+      "type": "string"
+    },
+    "seen": {
+      "type": "boolean",
+      "default": false
+    },
+    "at": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "thread_id",
+    "sender",
+    "body"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

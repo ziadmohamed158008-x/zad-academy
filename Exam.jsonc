@@ -1,0 +1,78 @@
+{
+  "name": "Exam",
+  "type": "object",
+  "properties": {
+    "course_id": {
+      "type": "string"
+    },
+    "lesson_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "exam",
+        "homework"
+      ]
+    },
+    "total_score": {
+      "type": "number"
+    },
+    "pass_score": {
+      "type": "number"
+    },
+    "time_limit_minutes": {
+      "type": "number"
+    },
+    "max_attempts": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published"
+      ]
+    },
+    "show_answers": {
+      "type": "boolean"
+    },
+    "shuffle": {
+      "type": "boolean"
+    },
+    "grade": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

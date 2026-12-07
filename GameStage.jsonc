@@ -1,0 +1,113 @@
+{
+  "name": "GameStage",
+  "type": "object",
+  "properties": {
+    "subject": {
+      "type": "string",
+      "enum": [
+        "grammar",
+        "vocabulary",
+        "reading",
+        "listening",
+        "writing",
+        "mixed"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "purple",
+        "yellow",
+        "pink",
+        "gray"
+      ]
+    },
+    "level": {
+      "type": "string",
+      "enum": [
+        "beginner",
+        "easy",
+        "medium",
+        "hard",
+        "expert"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "yellow",
+        "pink",
+        "red"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "order": {
+      "type": "number"
+    },
+    "points": {
+      "type": "number"
+    },
+    "time_seconds": {
+      "type": "number"
+    },
+    "pass_percent": {
+      "type": "number"
+    },
+    "max_attempts": {
+      "type": "number"
+    },
+    "question_count": {
+      "type": "number"
+    },
+    "unlock_stage_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "locked",
+        "draft"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "gray"
+      ],
+      "default": "open"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "subject",
+    "level",
+    "title"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "name": "RewardRedemption",
+  "type": "object",
+  "properties": {
+    "order_no": {
+      "type": "string"
+    },
+    "student_id": {
+      "type": "string"
+    },
+    "student_name": {
+      "type": "string"
+    },
+    "student_code": {
+      "type": "string"
+    },
+    "student_grade": {
+      "type": "string"
+    },
+    "student_phone": {
+      "type": "string"
+    },
+    "reward_id": {
+      "type": "string"
+    },
+    "reward_title": {
+      "type": "string"
+    },
+    "reward_image": {
+      "type": "string"
+    },
+    "cost_points": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "preparing",
+        "ready",
+        "delivered",
+        "cancelled"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "purple",
+        "green",
+        "green",
+        "red"
+      ],
+      "default": "pending"
+    },
+    "pickup_location": {
+      "type": "string"
+    },
+    "qr_token": {
+      "type": "string"
+    },
+    "approved_at": {
+      "type": "string"
+    },
+    "preparing_at": {
+      "type": "string"
+    },
+    "ready_at": {
+      "type": "string"
+    },
+    "delivered_at": {
+      "type": "string"
+    },
+    "cancelled_at": {
+      "type": "string"
+    },
+    "delivered_by": {
+      "type": "string"
+    },
+    "processed_by": {
+      "type": "string"
+    },
+    "processed_at": {
+      "type": "string"
+    },
+    "cancel_reason": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "student_id",
+    "reward_id",
+    "cost_points"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

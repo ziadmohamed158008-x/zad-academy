@@ -1,0 +1,90 @@
+{
+  "name": "OnlineLesson",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "grade": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "video_url": {
+      "type": "string"
+    },
+    "cover_url": {
+      "type": "string"
+    },
+    "attachment_url": {
+      "type": "string"
+    },
+    "attachment_name": {
+      "type": "string"
+    },
+    "session_at": {
+      "type": "string"
+    },
+    "join_url": {
+      "type": "string"
+    },
+    "access_code": {
+      "type": "string"
+    },
+    "code_required": {
+      "type": "boolean",
+      "default": true
+    },
+    "required_watch_percent": {
+      "type": "number"
+    },
+    "duration_minutes": {
+      "type": "number"
+    },
+    "watermark": {
+      "type": "boolean",
+      "default": true
+    },
+    "order": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "published",
+        "draft"
+      ],
+      "enumColors": [
+        "green",
+        "gray"
+      ],
+      "default": "published"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

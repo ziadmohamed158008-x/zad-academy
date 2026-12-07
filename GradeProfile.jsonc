@@ -1,0 +1,70 @@
+{
+  "name": "GradeProfile",
+  "type": "object",
+  "properties": {
+    "grade": {
+      "type": "string"
+    },
+    "order": {
+      "type": "number"
+    },
+    "hidden": {
+      "type": "boolean",
+      "default": false
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "bac_tracks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "subjects": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "online": {
+      "type": "boolean",
+      "default": true
+    },
+    "center": {
+      "type": "boolean",
+      "default": true
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "grade"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

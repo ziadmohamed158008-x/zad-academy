@@ -1,0 +1,55 @@
+{
+  "name": "SiteTone",
+  "type": "object",
+  "properties": {
+    "key": {
+      "type": "string"
+    },
+    "dialect": {
+      "type": "string",
+      "enum": [
+        "standard",
+        "masry",
+        "eskandrany"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "amber"
+      ],
+      "default": "masry"
+    },
+    "animations": {
+      "type": "boolean",
+      "default": true
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "key"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

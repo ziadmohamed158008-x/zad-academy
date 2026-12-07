@@ -1,0 +1,109 @@
+{
+  "name": "LibraryItem",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "book",
+        "summary",
+        "final_review",
+        "past_exam",
+        "question_bank",
+        "teacher_file",
+        "worksheet"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "purple",
+        "amber",
+        "pink",
+        "gray",
+        "yellow"
+      ]
+    },
+    "grade": {
+      "type": "string"
+    },
+    "term": {
+      "type": "string",
+      "enum": [
+        "term1",
+        "term2",
+        "all"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "gray"
+      ],
+      "default": "all"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "file_url": {
+      "type": "string"
+    },
+    "external_url": {
+      "type": "string"
+    },
+    "cover_url": {
+      "type": "string"
+    },
+    "pages": {
+      "type": "number"
+    },
+    "order": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "published",
+        "draft"
+      ],
+      "enumColors": [
+        "green",
+        "gray"
+      ],
+      "default": "published"
+    },
+    "created_by": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "category"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

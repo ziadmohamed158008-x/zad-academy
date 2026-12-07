@@ -1,0 +1,84 @@
+{
+  "name": "StoreBook",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "author": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "price_piastres": {
+      "type": "number"
+    },
+    "cover_url": {
+      "type": "string"
+    },
+    "stock": {
+      "type": "number"
+    },
+    "grade": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "book",
+        "booklet",
+        "revision",
+        "other"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "amber",
+        "gray"
+      ],
+      "default": "book"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "available",
+        "hidden"
+      ],
+      "enumColors": [
+        "green",
+        "gray"
+      ],
+      "default": "available"
+    },
+    "order": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "title",
+    "price_piastres"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

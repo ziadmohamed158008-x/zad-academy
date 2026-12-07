@@ -1,0 +1,72 @@
+{
+  "name": "StudyConfig",
+  "type": "object",
+  "properties": {
+    "key": {
+      "type": "string"
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "activities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "min_daily": {
+      "type": "number"
+    },
+    "max_partners": {
+      "type": "number",
+      "default": 1
+    },
+    "reward_3": {
+      "type": "number"
+    },
+    "reward_7": {
+      "type": "number"
+    },
+    "reward_15": {
+      "type": "number"
+    },
+    "reward_30": {
+      "type": "number"
+    },
+    "reward_60": {
+      "type": "number"
+    },
+    "reward_100": {
+      "type": "number"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "key"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

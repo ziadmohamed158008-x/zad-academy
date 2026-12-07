@@ -1,0 +1,119 @@
+{
+  "name": "StudentApplication",
+  "type": "object",
+  "properties": {
+    "full_name": {
+      "type": "string"
+    },
+    "grade": {
+      "type": "string"
+    },
+    "track": {
+      "type": "string",
+      "enum": [
+        "general",
+        "baccalaureate"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "default": "general"
+    },
+    "bac_track": {
+      "type": "string"
+    },
+    "study_mode": {
+      "type": "string",
+      "enum": [
+        "online",
+        "center"
+      ],
+      "enumColors": [
+        "blue",
+        "green"
+      ],
+      "default": "online"
+    },
+    "group": {
+      "type": "string"
+    },
+    "group_id": {
+      "type": "string"
+    },
+    "center_id": {
+      "type": "string"
+    },
+    "center_name": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "guardian_phone": {
+      "type": "string"
+    },
+    "parent_name": {
+      "type": "string"
+    },
+    "password_hash": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "red"
+      ],
+      "default": "pending"
+    },
+    "review_note": {
+      "type": "string"
+    },
+    "reviewed_by": {
+      "type": "string"
+    },
+    "reviewed_at": {
+      "type": "string"
+    },
+    "student_id": {
+      "type": "string"
+    },
+    "student_code": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "full_name",
+    "grade",
+    "phone"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

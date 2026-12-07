@@ -1,0 +1,94 @@
+{
+  "name": "LessonFeedback",
+  "type": "object",
+  "properties": {
+    "student_id": {
+      "type": "string"
+    },
+    "student_name": {
+      "type": "string"
+    },
+    "student_code": {
+      "type": "string"
+    },
+    "target_type": {
+      "type": "string",
+      "enum": [
+        "course",
+        "lesson",
+        "platform"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "gray"
+      ],
+      "default": "course"
+    },
+    "target_id": {
+      "type": "string"
+    },
+    "target_title": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "rating",
+        "suggestion"
+      ],
+      "enumColors": [
+        "amber",
+        "purple"
+      ],
+      "default": "rating"
+    },
+    "stars": {
+      "type": "number"
+    },
+    "comment": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "read"
+      ],
+      "enumColors": [
+        "yellow",
+        "green"
+      ],
+      "default": "new"
+    },
+    "reply": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "student_id",
+    "kind"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

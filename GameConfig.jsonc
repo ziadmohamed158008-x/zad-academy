@@ -1,0 +1,114 @@
+{
+  "name": "GameConfig",
+  "type": "object",
+  "properties": {
+    "key": {
+      "type": "string"
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "subjects": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "allowed_grades": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "allowed_groups": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "show_explanation": {
+      "type": "boolean",
+      "default": true
+    },
+    "sound": {
+      "type": "boolean",
+      "default": true
+    },
+    "points_correct": {
+      "type": "number"
+    },
+    "points_speed_bonus": {
+      "type": "number"
+    },
+    "points_stage_bonus": {
+      "type": "number"
+    },
+    "points_daily_bonus": {
+      "type": "number"
+    },
+    "points_weekly_bonus": {
+      "type": "number"
+    },
+    "points_season_champion": {
+      "type": "number"
+    },
+    "default_attempts": {
+      "type": "number"
+    },
+    "daily_goal_questions": {
+      "type": "number"
+    },
+    "weekly_goal_points": {
+      "type": "number"
+    },
+    "season_title": {
+      "type": "string"
+    },
+    "anti_cheat": {
+      "type": "boolean",
+      "default": true
+    },
+    "question_seconds": {
+      "type": "number"
+    },
+    "block_concurrent": {
+      "type": "boolean",
+      "default": true
+    },
+    "flag_threshold": {
+      "type": "number"
+    },
+    "min_answer_ms": {
+      "type": "number"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "key"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

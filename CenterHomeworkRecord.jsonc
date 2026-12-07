@@ -1,0 +1,65 @@
+{
+  "name": "CenterHomeworkRecord",
+  "type": "object",
+  "properties": {
+    "homework_id": {
+      "type": "string"
+    },
+    "homework_title": {
+      "type": "string"
+    },
+    "student_id": {
+      "type": "string"
+    },
+    "student_name": {
+      "type": "string"
+    },
+    "student_code": {
+      "type": "string"
+    },
+    "group": {
+      "type": "string"
+    },
+    "guardian_phone": {
+      "type": "string"
+    },
+    "solved": {
+      "type": "boolean"
+    },
+    "note": {
+      "type": "string"
+    },
+    "recorded_by": {
+      "type": "string"
+    },
+    "recorded_at": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "homework_id",
+    "student_id"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

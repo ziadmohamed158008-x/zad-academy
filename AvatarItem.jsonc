@@ -1,0 +1,100 @@
+{
+  "name": "AvatarItem",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "outfit",
+        "hat",
+        "accessory",
+        "pet",
+        "frame",
+        "title"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "amber",
+        "purple",
+        "pink",
+        "gray"
+      ],
+      "default": "accessory"
+    },
+    "emoji": {
+      "type": "string"
+    },
+    "color": {
+      "type": "string",
+      "enum": [
+        "blue",
+        "emerald",
+        "amber",
+        "violet",
+        "rose"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "yellow",
+        "purple",
+        "red"
+      ],
+      "default": "blue"
+    },
+    "cost_points": {
+      "type": "number"
+    },
+    "level_required": {
+      "type": "number"
+    },
+    "order": {
+      "type": "number"
+    },
+    "note": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "available",
+        "hidden"
+      ],
+      "enumColors": [
+        "green",
+        "gray"
+      ],
+      "default": "available"
+    }
+  },
+  "required": [
+    "name",
+    "category"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

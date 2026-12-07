@@ -1,0 +1,61 @@
+{
+  "name": "CurriculumTopic",
+  "type": "object",
+  "properties": {
+    "grade": {
+      "type": "string"
+    },
+    "unit_title": {
+      "type": "string"
+    },
+    "unit_order": {
+      "type": "number"
+    },
+    "title": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "order": {
+      "type": "number"
+    },
+    "done": {
+      "type": "boolean",
+      "default": false
+    },
+    "done_at": {
+      "type": "string"
+    },
+    "done_by": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "grade",
+    "unit_title",
+    "title"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

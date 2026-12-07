@@ -1,0 +1,103 @@
+{
+  "name": "Lesson",
+  "type": "object",
+  "properties": {
+    "course_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "lecture",
+        "homework"
+      ]
+    },
+    "video_url": {
+      "type": "string"
+    },
+    "watermark": {
+      "type": "boolean"
+    },
+    "allowed_views": {
+      "type": "number"
+    },
+    "required_seconds": {
+      "type": "number"
+    },
+    "order": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published"
+      ]
+    },
+    "exam_id": {
+      "type": "string"
+    },
+    "vocabulary": {
+      "type": "string"
+    },
+    "grammar": {
+      "type": "string"
+    },
+    "resources_note": {
+      "type": "string"
+    },
+    "require_previous": {
+      "type": "boolean"
+    },
+    "require_exam_pass": {
+      "type": "boolean"
+    },
+    "require_homework": {
+      "type": "boolean"
+    },
+    "gate_exam_id": {
+      "type": "string"
+    },
+    "homework_id": {
+      "type": "string"
+    },
+    "attachments_json": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "course_id",
+    "title"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

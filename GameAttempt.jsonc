@@ -1,0 +1,209 @@
+{
+  "name": "GameAttempt",
+  "type": "object",
+  "properties": {
+    "student_id": {
+      "type": "string"
+    },
+    "student_name": {
+      "type": "string"
+    },
+    "student_code": {
+      "type": "string"
+    },
+    "grade": {
+      "type": "string"
+    },
+    "group": {
+      "type": "string"
+    },
+    "stage_id": {
+      "type": "string"
+    },
+    "stage_title": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "level": {
+      "type": "string"
+    },
+    "season_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "in_progress",
+        "completed"
+      ],
+      "enumColors": [
+        "yellow",
+        "green"
+      ],
+      "default": "in_progress"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "question_seconds": {
+      "type": "number"
+    },
+    "question_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "answers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "qid": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "correct": {
+            "type": "boolean"
+          },
+          "at": {
+            "type": "string"
+          },
+          "ms": {
+            "type": "number"
+          },
+          "expired": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "answer_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "qid": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          },
+          "ms": {
+            "type": "number"
+          },
+          "correct": {
+            "type": "boolean"
+          },
+          "expired": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "integrity_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "number"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "risk_score": {
+      "type": "number"
+    },
+    "flagged": {
+      "type": "boolean",
+      "default": false
+    },
+    "reward_status": {
+      "type": "string",
+      "enum": [
+        "none",
+        "awarded",
+        "frozen"
+      ],
+      "enumColors": [
+        "gray",
+        "green",
+        "yellow"
+      ],
+      "default": "none"
+    },
+    "correct_count": {
+      "type": "number"
+    },
+    "question_count": {
+      "type": "number"
+    },
+    "score_percent": {
+      "type": "number"
+    },
+    "stars": {
+      "type": "number"
+    },
+    "passed": {
+      "type": "boolean"
+    },
+    "points_awarded": {
+      "type": "number"
+    },
+    "time_seconds": {
+      "type": "number"
+    },
+    "attempt_no": {
+      "type": "number"
+    },
+    "started_at": {
+      "type": "string"
+    },
+    "finished_at": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "student_id",
+    "stage_id"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

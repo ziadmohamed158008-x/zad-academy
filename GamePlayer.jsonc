@@ -1,0 +1,101 @@
+{
+  "name": "GamePlayer",
+  "type": "object",
+  "properties": {
+    "student_id": {
+      "type": "string"
+    },
+    "student_name": {
+      "type": "string"
+    },
+    "student_code": {
+      "type": "string"
+    },
+    "grade": {
+      "type": "string"
+    },
+    "group": {
+      "type": "string"
+    },
+    "season_id": {
+      "type": "string"
+    },
+    "season_xp": {
+      "type": "number"
+    },
+    "total_xp": {
+      "type": "number"
+    },
+    "stages_completed": {
+      "type": "number"
+    },
+    "correct_answers": {
+      "type": "number"
+    },
+    "wrong_answers": {
+      "type": "number"
+    },
+    "attempts_count": {
+      "type": "number"
+    },
+    "best_streak": {
+      "type": "number"
+    },
+    "current_streak": {
+      "type": "number"
+    },
+    "last_played": {
+      "type": "string"
+    },
+    "rewards_frozen": {
+      "type": "boolean",
+      "default": false
+    },
+    "frozen_reason": {
+      "type": "string"
+    },
+    "grammar_xp": {
+      "type": "number"
+    },
+    "vocabulary_xp": {
+      "type": "number"
+    },
+    "reading_xp": {
+      "type": "number"
+    },
+    "listening_xp": {
+      "type": "number"
+    },
+    "writing_xp": {
+      "type": "number"
+    },
+    "mixed_xp": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "student_id"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

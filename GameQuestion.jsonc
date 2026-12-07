@@ -1,0 +1,111 @@
+{
+  "name": "GameQuestion",
+  "type": "object",
+  "properties": {
+    "stage_id": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "level": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "mcq",
+        "truefalse",
+        "fill",
+        "order",
+        "correction",
+        "match"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "yellow",
+        "purple",
+        "pink",
+        "gray"
+      ],
+      "default": "mcq"
+    },
+    "prompt": {
+      "type": "string"
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "match": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "correct": {
+      "type": "string"
+    },
+    "explanation": {
+      "type": "string"
+    },
+    "points": {
+      "type": "number"
+    },
+    "audio_url": {
+      "type": "string"
+    },
+    "image_url": {
+      "type": "string"
+    },
+    "order": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "hidden"
+      ],
+      "enumColors": [
+        "green",
+        "gray"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "stage_id",
+    "prompt"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

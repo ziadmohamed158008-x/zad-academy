@@ -1,0 +1,143 @@
+{
+  "name": "Settings",
+  "type": "object",
+  "properties": {
+    "key": {
+      "type": "string"
+    },
+    "platform_name": {
+      "type": "string"
+    },
+    "teacher_name": {
+      "type": "string"
+    },
+    "teacher_photo_url": {
+      "type": "string"
+    },
+    "default_theme": {
+      "type": "string",
+      "enum": [
+        "dark",
+        "light"
+      ]
+    },
+    "required_watch_percent": {
+      "type": "number"
+    },
+    "center_session_price_piastres": {
+      "type": "number"
+    },
+    "points_enabled": {
+      "type": "boolean"
+    },
+    "points_per_lesson": {
+      "type": "number"
+    },
+    "points_per_exam_pass": {
+      "type": "number"
+    },
+    "points_per_full_marks": {
+      "type": "number"
+    },
+    "points_per_attendance": {
+      "type": "number"
+    },
+    "points_per_homework": {
+      "type": "number"
+    },
+    "points_per_center_exam": {
+      "type": "number"
+    },
+    "rewards_store_enabled": {
+      "type": "boolean"
+    },
+    "leaderboard_reset_at": {
+      "type": "string"
+    },
+    "wallet_purchases_enabled": {
+      "type": "boolean"
+    },
+    "grades": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "welcome_message": {
+      "type": "string"
+    },
+    "academic_year": {
+      "type": "string"
+    },
+    "ai_enabled": {
+      "type": "boolean"
+    },
+    "ai_name": {
+      "type": "string"
+    },
+    "ai_greeting": {
+      "type": "string"
+    },
+    "ai_actions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ai_roles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ai_knowledge": {
+      "type": "string"
+    },
+    "ai_max_views": {
+      "type": "number"
+    },
+    "ai_max_attempts": {
+      "type": "number"
+    },
+    "ai_max_supp": {
+      "type": "number"
+    },
+    "exam_show_result": {
+      "type": "boolean"
+    },
+    "exam_show_answers": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "key"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

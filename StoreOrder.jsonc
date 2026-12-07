@@ -1,0 +1,123 @@
+{
+  "name": "StoreOrder",
+  "type": "object",
+  "properties": {
+    "student_id": {
+      "type": "string"
+    },
+    "student_name": {
+      "type": "string"
+    },
+    "student_code": {
+      "type": "string"
+    },
+    "full_name": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "guardian_phone": {
+      "type": "string"
+    },
+    "book_id": {
+      "type": "string"
+    },
+    "book_title": {
+      "type": "string"
+    },
+    "cover_url": {
+      "type": "string"
+    },
+    "price_piastres": {
+      "type": "number"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "purchase",
+        "reserve"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "default": "purchase"
+    },
+    "payment_method": {
+      "type": "string",
+      "enum": [
+        "cash",
+        "wallet",
+        "transfer",
+        "center_code"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "amber",
+        "purple"
+      ],
+      "default": "cash"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "awaiting_code",
+        "confirmed",
+        "ready",
+        "delivered",
+        "cancelled"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "purple",
+        "green",
+        "red"
+      ],
+      "default": "awaiting_code"
+    },
+    "code": {
+      "type": "string"
+    },
+    "confirmed_at": {
+      "type": "string"
+    },
+    "delivered_at": {
+      "type": "string"
+    },
+    "delivered_by": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "student_id",
+    "book_id"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

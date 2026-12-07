@@ -1,0 +1,126 @@
+{
+  "name": "PlatformTheme",
+  "type": "object",
+  "properties": {
+    "key": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "dark",
+        "light"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow"
+      ],
+      "default": "dark"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_default": {
+      "type": "boolean",
+      "default": false
+    },
+    "primary": {
+      "type": "string"
+    },
+    "secondary": {
+      "type": "string"
+    },
+    "background": {
+      "type": "string"
+    },
+    "card": {
+      "type": "string"
+    },
+    "foreground": {
+      "type": "string"
+    },
+    "muted": {
+      "type": "string"
+    },
+    "border": {
+      "type": "string"
+    },
+    "sidebar": {
+      "type": "string"
+    },
+    "success": {
+      "type": "string"
+    },
+    "warning": {
+      "type": "string"
+    },
+    "danger": {
+      "type": "string"
+    },
+    "radius": {
+      "type": "number"
+    },
+    "font": {
+      "type": "string"
+    },
+    "animation": {
+      "type": "string",
+      "enum": [
+        "fast",
+        "normal",
+        "slow"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "yellow"
+      ],
+      "default": "normal"
+    },
+    "logo_url": {
+      "type": "string"
+    },
+    "login_bg_url": {
+      "type": "string"
+    },
+    "home_bg_url": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "updated_by": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "key",
+    "name"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

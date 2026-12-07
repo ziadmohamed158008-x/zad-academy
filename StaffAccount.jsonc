@@ -1,0 +1,105 @@
+{
+  "name": "StaffAccount",
+  "type": "object",
+  "properties": {
+    "full_name": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "password_hash": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "admin",
+        "assistant",
+        "support"
+      ],
+      "enumColors": [
+        "red",
+        "blue",
+        "green"
+      ]
+    },
+    "permissions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "allowed_pages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "disabled"
+      ]
+    },
+    "phone": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "last_login": {
+      "type": "string"
+    },
+    "support_available": {
+      "type": "boolean",
+      "default": true
+    },
+    "support_view": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "support_edit": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "support_quick_replies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "email",
+    "password_hash",
+    "role"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

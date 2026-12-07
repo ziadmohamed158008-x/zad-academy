@@ -1,0 +1,88 @@
+{
+  "name": "StudentQuestion",
+  "type": "object",
+  "properties": {
+    "student_id": {
+      "type": "string"
+    },
+    "student_name": {
+      "type": "string"
+    },
+    "student_code": {
+      "type": "string"
+    },
+    "course_id": {
+      "type": "string"
+    },
+    "lesson_id": {
+      "type": "string"
+    },
+    "lesson_title": {
+      "type": "string"
+    },
+    "question": {
+      "type": "string"
+    },
+    "attachment_uri": {
+      "type": "string"
+    },
+    "attachment_name": {
+      "type": "string"
+    },
+    "audio_uri": {
+      "type": "string"
+    },
+    "audio_name": {
+      "type": "string"
+    },
+    "answer": {
+      "type": "string"
+    },
+    "answer_audio_uri": {
+      "type": "string"
+    },
+    "answer_audio_name": {
+      "type": "string"
+    },
+    "answered_by": {
+      "type": "string"
+    },
+    "answered_at": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "answered"
+      ],
+      "default": "open"
+    }
+  },
+  "required": [
+    "student_id",
+    "question"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

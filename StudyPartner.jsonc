@@ -1,0 +1,109 @@
+{
+  "name": "StudyPartner",
+  "type": "object",
+  "properties": {
+    "grade": {
+      "type": "string"
+    },
+    "invited_by": {
+      "type": "string"
+    },
+    "student_a_id": {
+      "type": "string"
+    },
+    "student_a_name": {
+      "type": "string"
+    },
+    "student_a_photo": {
+      "type": "string"
+    },
+    "student_b_id": {
+      "type": "string"
+    },
+    "student_b_name": {
+      "type": "string"
+    },
+    "student_b_photo": {
+      "type": "string"
+    },
+    "daily_goal": {
+      "type": "number"
+    },
+    "pending_goal": {
+      "type": "number"
+    },
+    "goal_proposed_by": {
+      "type": "string"
+    },
+    "streak_days": {
+      "type": "number"
+    },
+    "best_streak": {
+      "type": "number"
+    },
+    "counted_days": {
+      "type": "number"
+    },
+    "last_counted_date": {
+      "type": "string"
+    },
+    "days_met": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "active",
+        "ended"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "gray"
+      ],
+      "default": "pending"
+    },
+    "started_at": {
+      "type": "string"
+    },
+    "ended_at": {
+      "type": "string"
+    },
+    "ended_by": {
+      "type": "string"
+    },
+    "ended_reason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "student_a_id",
+    "student_b_id"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

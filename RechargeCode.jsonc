@@ -1,0 +1,68 @@
+{
+  "name": "RechargeCode",
+  "type": "object",
+  "properties": {
+    "code_hash": {
+      "type": "string"
+    },
+    "code_masked": {
+      "type": "string"
+    },
+    "value_piastres": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "unused",
+        "redeemed",
+        "expired",
+        "revoked"
+      ]
+    },
+    "expires_at": {
+      "type": "string"
+    },
+    "student_id": {
+      "type": "string"
+    },
+    "redeemed_by": {
+      "type": "string"
+    },
+    "redeemed_at": {
+      "type": "string"
+    },
+    "batch_id": {
+      "type": "string"
+    },
+    "created_by": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "code_hash",
+    "value_piastres"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

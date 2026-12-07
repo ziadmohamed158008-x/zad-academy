@@ -1,0 +1,83 @@
+{
+  "name": "CenterSession",
+  "type": "object",
+  "properties": {
+    "center_id": {
+      "type": "string"
+    },
+    "group_id": {
+      "type": "string"
+    },
+    "group_name": {
+      "type": "string"
+    },
+    "grade": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "template_id": {
+      "type": "string"
+    },
+    "session_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "start_time": {
+      "type": "string"
+    },
+    "price_piastres": {
+      "type": "number"
+    },
+    "supp_lesson_id": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "scheduled",
+        "done",
+        "cancelled"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "red"
+      ],
+      "default": "scheduled"
+    },
+    "created_by": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "group_id",
+    "session_date"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

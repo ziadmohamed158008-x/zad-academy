@@ -1,0 +1,47 @@
+{
+  "name": "StudyReward",
+  "type": "object",
+  "properties": {
+    "student_id": {
+      "type": "string"
+    },
+    "partner_id": {
+      "type": "string"
+    },
+    "stage": {
+      "type": "number"
+    },
+    "points": {
+      "type": "number"
+    },
+    "at": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "student_id",
+    "stage"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
