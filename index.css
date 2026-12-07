@@ -1,0 +1,664 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Cairo:wght@300;400;500;600;700;800&family=Almarai:wght@300;400;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 96%;
+    --card: 222 42% 9%;
+    --card-foreground: 210 40% 96%;
+    --popover: 222 44% 9%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 7%;
+    --secondary: 221 32% 15%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 221 30% 15%;
+    --muted-foreground: 215 22% 66%;
+    --accent: 196 92% 55%;
+    --accent-foreground: 222 47% 7%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 217 28% 20%;
+    --input: 217 28% 20%;
+    --ring: 217 91% 60%;
+    --chart-1: 217 91% 60%;
+    --chart-2: 196 92% 55%;
+    --chart-3: 158 74% 48%;
+    --chart-4: 42 96% 58%;
+    --chart-5: 280 78% 66%;
+    --radius: 0.85rem;
+    --font-heading: 'Tajawal', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Tajawal', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Tajawal', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sidebar-background: 222 45% 8%;
+    --sidebar-foreground: 210 40% 90%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 222 47% 7%;
+    --sidebar-accent: 221 32% 15%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 28% 18%;
+    --sidebar-ring: 217 91% 60%;
+  }
+
+  .light {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 217 91% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 214 32% 94%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 214 32% 94%;
+    --muted-foreground: 215 20% 42%;
+    --accent: 196 85% 42%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 26% 88%;
+    --input: 214 26% 88%;
+    --ring: 217 91% 50%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 47% 20%;
+    --sidebar-primary: 217 91% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 214 32% 94%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 214 26% 90%;
+    --sidebar-ring: 217 91% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    letter-spacing: 0;
+  }
+
+  /* الطالب وولي الأمر: ممنوع تحديد أو نسخ أي نص في المنصة */
+  html.copy-locked body {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* الكتابة والاختيار مسموحين جوه الخانات بس */
+  input,
+  textarea,
+  select,
+  [contenteditable="true"],
+  .selectable {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  img,
+  svg {
+    -webkit-user-drag: none;
+    user-drag: none;
+    -webkit-touch-callout: none;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.3);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 999px;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zad-slide {
+  0% {
+    transform: translateX(130%);
+  }
+  50% {
+    transform: translateX(-15%);
+  }
+  100% {
+    transform: translateX(-130%);
+  }
+}
+
+@keyframes zad-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes zad-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes zad-shine {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes zad-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes zad-xp-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.7);
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-26px) scale(0.95);
+  }
+}
+
+@keyframes zad-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes zad-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+@keyframes zad-pulse-ring {
+  0% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0.35); }
+  100% { box-shadow: 0 0 0 14px hsl(var(--primary) / 0); }
+}
+
+@keyframes zad-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: linear-gradient(155deg, hsl(var(--card) / 0.85), hsl(var(--card) / 0.55));
+    backdrop-filter: blur(18px);
+    border: 1px solid hsl(var(--border) / 0.9);
+  }
+
+  .aurora {
+    background-image:
+      radial-gradient(60% 60% at 15% 0%, hsl(217 91% 60% / 0.22), transparent 70%),
+      radial-gradient(50% 50% at 88% 10%, hsl(196 92% 55% / 0.16), transparent 70%),
+      radial-gradient(70% 60% at 50% 100%, hsl(280 78% 60% / 0.10), transparent 75%);
+  }
+
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.35) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black, transparent 80%);
+  }
+
+  .text-gradient {
+    background: linear-gradient(100deg, hsl(217 91% 68%), hsl(196 92% 62%) 55%, hsl(280 78% 72%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .card-hover {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s, border-color 0.35s;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 60px -30px hsl(217 91% 50% / 0.5);
+    border-color: hsl(var(--primary) / 0.4);
+  }
+
+  .no-select {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .animate-float {
+    animation: zad-float 6s ease-in-out infinite;
+  }
+
+  .animate-float-slow {
+    animation: zad-float 9s ease-in-out infinite;
+  }
+
+  .animate-spin-slow {
+    animation: zad-spin 16s linear infinite;
+  }
+
+  .animate-marquee {
+    animation: zad-marquee 32s linear infinite;
+  }
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+
+  .shine-text {
+    background: linear-gradient(100deg, hsl(217 91% 68%), hsl(196 92% 62%) 40%, hsl(280 78% 72%) 60%, hsl(217 91% 68%));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: zad-shine 6s linear infinite;
+  }
+
+  .play-question-in {
+    animation: zad-card-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .xp-pop {
+    animation: zad-xp-pop 1.1s ease-out forwards;
+  }
+
+  .shake-soft {
+    animation: zad-shake 0.35s ease-in-out;
+  }
+
+  .pulse-ring {
+    animation: zad-pulse-ring 1.6s ease-out infinite;
+  }
+
+  /* دخول ناعم لكل صفحة في المنصة */
+  .page-enter {
+    animation: zad-page-in var(--zad-anim-duration, 0.4s) cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* ظهور العناصر تدريجيًا */
+  .reveal {
+    animation: zad-reveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* أزرار: رفع خفيف عند الهوفر وضغطة حقيقية */
+  .lift {
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s, border-color 0.25s;
+  }
+  .lift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px -26px hsl(var(--primary) / 0.7);
+  }
+
+  .press {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.12s ease, filter 0.2s ease;
+  }
+  .press:hover {
+    filter: brightness(1.06);
+  }
+  .press:active {
+    transform: scale(0.97);
+  }
+  /* إضاءة خفيفة عند اللمس/الضغط — إحساس تفاعلي للأزرار */
+  .press::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, hsl(0 0% 100% / 0.5), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .press:hover::after {
+    opacity: 0.1;
+  }
+  .press:active::after {
+    opacity: 0.32;
+    transition: none;
+  }
+
+  /* حركة خفيفة للأيقونات */
+  .icon-soft {
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .group:hover .icon-soft,
+  .icon-soft:hover {
+    transform: translateY(-2px) rotate(-6deg);
+  }
+
+  /* نبضة الإشعارات الجديدة */
+  .badge-pulse::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    box-shadow: 0 0 0 0 hsl(var(--destructive) / 0.5);
+    animation: zad-badge-pulse 1.8s ease-out infinite;
+  }
+
+  /* تحميل هيكلي */
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background: hsl(var(--muted));
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, hsl(var(--foreground) / 0.08), transparent);
+    animation: zad-shimmer 1.4s infinite;
+  }
+
+  /* حالة فاضية متحركة */
+  .empty-float {
+    animation: zad-float 5s ease-in-out infinite;
+  }
+}
+
+@keyframes zad-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zad-badge-pulse {
+  0% { box-shadow: 0 0 0 0 hsl(var(--destructive) / 0.45); }
+  70% { box-shadow: 0 0 0 8px hsl(var(--destructive) / 0); }
+  100% { box-shadow: 0 0 0 0 hsl(var(--destructive) / 0); }
+}
+
+@keyframes zad-shimmer {
+  100% { transform: translateX(100%); }
+}
+
+/* تقليل الحركة: بيوقف كل الأنيميشن وبيخلي الانتقالات فورية */
+html.reduce-motion .reveal,
+html.reduce-motion .page-enter,
+html.reduce-motion .skeleton::after,
+html.reduce-motion .empty-float,
+html.reduce-motion .badge-pulse::after {
+  animation: none !important;
+}
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+}
+
+/* طباعة أكواد الدروس: ورقة بيضاء ونص أسود */
+.print-sheet {
+  display: none;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-hide {
+    display: none !important;
+  }
+  .print-sheet {
+    display: block !important;
+  }
+  @page {
+    margin: 10mm;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .animate-float,
+  .animate-float-slow,
+  .animate-spin-slow,
+  .animate-marquee,
+  .xp-pop,
+  .pulse-ring,
+  .play-question-in {
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   ألوان المنصة على حسب وقت اليوم (بتوقيت القاهرة)
+   فجر / صبح / ضهر / مغرب / بالليل / سهرة
+   ============================================================ */
+
+html.time-dawn {
+  --background: 240 45% 8% !important;
+  --card: 244 40% 11% !important;
+  --border: 246 28% 22% !important;
+  --primary: 268 82% 68% !important;
+  --primary-foreground: 250 45% 8% !important;
+  --accent: 320 72% 66% !important;
+  --accent-foreground: 250 45% 8% !important;
+  --ring: 268 82% 68% !important;
+  --sidebar-background: 242 45% 9% !important;
+  --sidebar-border: 246 28% 20% !important;
+  --sidebar-primary: 268 82% 68% !important;
+}
+
+html.time-morning {
+  --background: 210 45% 8% !important;
+  --card: 212 42% 11% !important;
+  --border: 212 28% 22% !important;
+  --primary: 205 92% 58% !important;
+  --primary-foreground: 210 45% 8% !important;
+  --accent: 190 90% 55% !important;
+  --accent-foreground: 210 45% 8% !important;
+  --ring: 205 92% 58% !important;
+  --sidebar-background: 212 45% 9% !important;
+  --sidebar-border: 212 28% 20% !important;
+  --sidebar-primary: 205 92% 58% !important;
+}
+
+html.time-noon {
+  --background: 200 40% 8% !important;
+  --card: 202 38% 11% !important;
+  --border: 200 26% 21% !important;
+  --primary: 190 92% 52% !important;
+  --primary-foreground: 200 45% 7% !important;
+  --accent: 165 80% 48% !important;
+  --accent-foreground: 200 45% 7% !important;
+  --ring: 190 92% 52% !important;
+  --sidebar-background: 202 42% 9% !important;
+  --sidebar-border: 200 26% 19% !important;
+  --sidebar-primary: 190 92% 52% !important;
+}
+
+html.time-sunset {
+  --background: 250 40% 9% !important;
+  --card: 252 36% 12% !important;
+  --border: 250 26% 23% !important;
+  --primary: 24 95% 60% !important;
+  --primary-foreground: 24 60% 10% !important;
+  --accent: 350 85% 62% !important;
+  --accent-foreground: 24 60% 10% !important;
+  --ring: 24 95% 60% !important;
+  --sidebar-background: 252 40% 10% !important;
+  --sidebar-border: 250 26% 21% !important;
+  --sidebar-primary: 24 95% 60% !important;
+}
+
+html.time-evening {
+  --background: 258 45% 8% !important;
+  --card: 258 40% 11% !important;
+  --border: 258 28% 23% !important;
+  --primary: 280 85% 66% !important;
+  --primary-foreground: 260 45% 8% !important;
+  --accent: 330 80% 64% !important;
+  --accent-foreground: 260 45% 8% !important;
+  --ring: 280 85% 66% !important;
+  --sidebar-background: 258 44% 9% !important;
+  --sidebar-border: 258 28% 21% !important;
+  --sidebar-primary: 280 85% 66% !important;
+}
+
+html.time-night {
+  --background: 230 45% 6% !important;
+  --card: 232 42% 9% !important;
+  --border: 232 26% 18% !important;
+  --primary: 220 80% 62% !important;
+  --primary-foreground: 230 45% 7% !important;
+  --accent: 195 75% 58% !important;
+  --accent-foreground: 230 45% 7% !important;
+  --ring: 220 80% 62% !important;
+  --sidebar-background: 232 46% 7% !important;
+  --sidebar-border: 232 26% 16% !important;
+  --sidebar-primary: 220 80% 62% !important;
+}
+
+/* النسخة النهارية من نفس الأوقات */
+html.light.time-dawn {
+  --background: 250 45% 98% !important;
+  --card: 0 0% 100% !important;
+  --border: 250 25% 90% !important;
+  --primary: 268 65% 48% !important;
+  --primary-foreground: 0 0% 100% !important;
+  --accent: 320 60% 48% !important;
+  --accent-foreground: 0 0% 100% !important;
+  --ring: 268 65% 48% !important;
+  --sidebar-background: 0 0% 100% !important;
+  --sidebar-border: 250 25% 90% !important;
+  --sidebar-primary: 268 65% 48% !important;
+}
+
+html.light.time-morning {
+  --background: 205 45% 98% !important;
+  --card: 0 0% 100% !important;
+  --border: 210 25% 89% !important;
+  --primary: 205 88% 42% !important;
+  --primary-foreground: 0 0% 100% !important;
+  --accent: 190 85% 38% !important;
+  --accent-foreground: 0 0% 100% !important;
+  --ring: 205 88% 42% !important;
+  --sidebar-background: 0 0% 100% !important;
+  --sidebar-border: 210 25% 89% !important;
+  --sidebar-primary: 205 88% 42% !important;
+}
+
+html.light.time-noon {
+  --background: 190 40% 98% !important;
+  --card: 0 0% 100% !important;
+  --border: 195 24% 88% !important;
+  --primary: 190 85% 36% !important;
+  --primary-foreground: 0 0% 100% !important;
+  --accent: 165 70% 34% !important;
+  --accent-foreground: 0 0% 100% !important;
+  --ring: 190 85% 36% !important;
+  --sidebar-background: 0 0% 100% !important;
+  --sidebar-border: 195 24% 88% !important;
+  --sidebar-primary: 190 85% 36% !important;
+}
+
+html.light.time-sunset {
+  --background: 30 50% 98% !important;
+  --card: 0 0% 100% !important;
+  --border: 25 30% 88% !important;
+  --primary: 24 90% 48% !important;
+  --primary-foreground: 0 0% 100% !important;
+  --accent: 350 75% 50% !important;
+  --accent-foreground: 0 0% 100% !important;
+  --ring: 24 90% 48% !important;
+  --sidebar-background: 0 0% 100% !important;
+  --sidebar-border: 25 30% 88% !important;
+  --sidebar-primary: 24 90% 48% !important;
+}
+
+html.light.time-evening {
+  --background: 265 45% 98% !important;
+  --card: 0 0% 100% !important;
+  --border: 265 25% 89% !important;
+  --primary: 280 70% 48% !important;
+  --primary-foreground: 0 0% 100% !important;
+  --accent: 330 65% 50% !important;
+  --accent-foreground: 0 0% 100% !important;
+  --ring: 280 70% 48% !important;
+  --sidebar-background: 0 0% 100% !important;
+  --sidebar-border: 265 25% 89% !important;
+  --sidebar-primary: 280 70% 48% !important;
+}
+
+html.light.time-night {
+  --background: 230 40% 97% !important;
+  --card: 0 0% 100% !important;
+  --border: 230 22% 88% !important;
+  --primary: 220 75% 45% !important;
+  --primary-foreground: 0 0% 100% !important;
+  --accent: 195 70% 38% !important;
+  --accent-foreground: 0 0% 100% !important;
+  --ring: 220 75% 45% !important;
+  --sidebar-background: 0 0% 100% !important;
+  --sidebar-border: 230 22% 88% !important;
+  --sidebar-primary: 220 75% 45% !important;
+}

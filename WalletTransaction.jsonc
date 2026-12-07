@@ -1,0 +1,74 @@
+{
+  "name": "WalletTransaction",
+  "type": "object",
+  "properties": {
+    "student_id": {
+      "type": "string"
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "credit",
+        "debit"
+      ]
+    },
+    "amount_piastres": {
+      "type": "number"
+    },
+    "balance_after": {
+      "type": "number"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string",
+      "enum": [
+        "code",
+        "cash",
+        "admin",
+        "purchase",
+        "wallet"
+      ]
+    },
+    "ref_type": {
+      "type": "string"
+    },
+    "ref_id": {
+      "type": "string"
+    },
+    "actor": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "student_id",
+    "direction",
+    "amount_piastres"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

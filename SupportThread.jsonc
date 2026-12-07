@@ -1,0 +1,177 @@
+{
+  "name": "SupportThread",
+  "type": "object",
+  "properties": {
+    "access_key": {
+      "type": "string"
+    },
+    "subject_type": {
+      "type": "string",
+      "enum": [
+        "visitor",
+        "student",
+        "parent",
+        "staff"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "purple",
+        "green"
+      ]
+    },
+    "subject_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "role_label": {
+      "type": "string"
+    },
+    "grade": {
+      "type": "string"
+    },
+    "group": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string"
+    },
+    "agent_id": {
+      "type": "string"
+    },
+    "agent_name": {
+      "type": "string"
+    },
+    "assigned_at": {
+      "type": "string"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "normal",
+        "high",
+        "urgent"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "yellow",
+        "red"
+      ],
+      "default": "normal"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "general",
+        "registration",
+        "account",
+        "video",
+        "payment",
+        "points",
+        "exams",
+        "homework",
+        "attendance",
+        "technical",
+        "complaint"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "purple",
+        "yellow",
+        "green",
+        "pink",
+        "blue",
+        "purple",
+        "yellow",
+        "red",
+        "red"
+      ],
+      "default": "general"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "answered",
+        "closed"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "gray"
+      ],
+      "default": "open"
+    },
+    "last_message": {
+      "type": "string"
+    },
+    "last_sender": {
+      "type": "string",
+      "enum": [
+        "user",
+        "agent"
+      ],
+      "enumColors": [
+        "blue",
+        "green"
+      ],
+      "default": "user"
+    },
+    "last_message_at": {
+      "type": "string"
+    },
+    "unread_agent": {
+      "type": "number"
+    },
+    "unread_user": {
+      "type": "number"
+    },
+    "rating": {
+      "type": "number"
+    },
+    "rating_note": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "subject_type",
+    "subject_id",
+    "name"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

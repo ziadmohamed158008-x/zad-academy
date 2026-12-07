@@ -1,0 +1,85 @@
+{
+  "name": "SupportQuickReply",
+  "type": "object",
+  "properties": {
+    "category": {
+      "type": "string",
+      "enum": [
+        "greeting",
+        "account",
+        "video",
+        "payment",
+        "points",
+        "exams",
+        "homework",
+        "attendance",
+        "technical",
+        "complaint",
+        "closing",
+        "general"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "blue",
+        "green",
+        "amber",
+        "purple",
+        "green",
+        "yellow",
+        "red",
+        "red",
+        "gray",
+        "gray"
+      ],
+      "default": "greeting"
+    },
+    "text": {
+      "type": "string"
+    },
+    "order": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "hidden"
+      ],
+      "enumColors": [
+        "green",
+        "gray"
+      ],
+      "default": "active"
+    },
+    "created_by": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "category",
+    "text"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
